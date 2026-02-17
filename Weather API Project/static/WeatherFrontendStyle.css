@@ -1,0 +1,81 @@
+/* Styles all elements in the body */
+body {
+    font-family: 'Segoe UI', sans-serif; /* Sets the font to this one I found online which I thought we nice and readable */ 
+    background: linear-gradient(135deg, #1e3c72, #2a5298); /* Sets the background to a nice blue on blue gradient*/ 
+    display: flex; 
+    /*Centres all content and items*/ 
+    justify-content: center; 
+    align-items: center;
+    min-height: 100vh;
+    color: white;  /* Sets colour of all text to white */
+}
+
+/* Style for the overall container */
+.container {
+    text-align: center; /* Places the project output in the center of the screen */
+    background: rgba(255, 255, 255, 0.1); /* Sets the background of the container to be slighter brighter than the overall background using a RGBA code */ 
+    border-radius: 20px; /* Sets the border radius to be 20 pixels wide */
+    width: 90%; /* Sets the width of the projects output to take up 90% of the screen starting from the center */
+}
+
+/* Style for the header */
+h1 {
+    margin-bottom: 20px; 
+    font-size: 2.5em;
+}
+
+/* Style for the form */
+form {
+    margin-bottom: 30px;
+}
+
+/* Style for the input form */
+input {
+    padding: 12px;
+    border-radius: 25px; /* Sets the radius to be curved rather than a box */
+    border: none; /* Prevents a black line from surronding the input box */
+    width: 60%;  /* sets with to take up 60% of the container */
+    max-width: 300px;
+    outline: none;
+    font-size: 16px; /* font size ininput form */
+}
+
+/* Style configuration for the button*/
+button {
+    padding: 12px 20px;
+    border-radius: 25px; /* Sets the radius to be curved rather than a box */
+    border: none;  /* Prevents a black line from surronding the button */
+    background: #ff9800; /* Sets the background of the button to be orange */
+    color: white; /* Sets the background of the button to be white */
+    font-size: 16px;
+}
+
+/* Style configuration for the button when the user chooses to hover over it */
+button:hover {
+    background: #ff5722; /* Changes the colour of the button to indicate it is being hovered over */
+    transform: scale(1.05); /* Makes the button slightly larger when hovered over */
+}
+
+/* Style configuration for the placement of the weather cards */
+.forecast {
+    display: flex; /* Sets the display to allow mannual placements */
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 15px; /* Adds a gap of 15 pixels in between each card */
+}
+
+/* Style configuration for each of the 5 weather cards that the system retrieves */
+.card {
+    background: rgba(255,255,255,0.2);
+    padding: 20px;
+    border-radius: 15px;
+    width: 150px;
+    transition: 0.3s;
+}
+
+/* Style configuration for each of the 5 weather cards when the user hovers over them */
+.card:hover {
+    transform: translateY(-10px); /* Moves the card up by 10 pixels */
+    background: rgba(255,255,255,0.3); /* Changes the colour of the selected card to make it slightly brighter */
+}
+

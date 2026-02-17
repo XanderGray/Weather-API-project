@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather App</title>
+    <!--Links to the style sheet (only method I could find while using Jinja)-->
+    <link rel="stylesheet" href="{{ url_for('static', filename='WeatherFrontendStyle.css') }}">
+</head>
+<body>
+
+<!--Sets the whole website to be in a simple containter class-->
+<div class="container">
+    <h1>🌤 Weather Forecast</h1> 
+
+    <!--Recieve data function which allows for flask to retrieve the data entered-->
+    <form method="POST" action="/RecieveData">
+        <input type="text" name="location" placeholder="Enter area you wish to search" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <!--Triggers beelow code once the weather data is identified-->
+    {% if weather_data %}
+    <!--Uses the area previously inputted in order to display it on the forecast-->
+        <h2>5-Day Forecast for {{ Area.title() }}</h2>
+        <div class="forecast">
+            {% for day in weather_data %}  <!--Jinja for loop triggering for everyday the data gives-->
+            <!--The html code behind each of the weather cards-->
+                <div class="card">
+                    <h3>{{ day.date }}</h3> <!--Displays the date recieved from flask-->
+                    <img src="https://openweathermap.org/img/wn/{{ day.icon }}@2x.png"> <!--Retrieves the item from online using the day.icon variable-->
+                    <p class="temp">{{ day.temp }}°C</p> <!--Displays the temperature recieved from flask-->
+                    <p>{{ day.description }}</p> <!--Displays the forecast description recieved from flask-->
+                </div>
+            {% endfor %} <!--End of for loop-->
+        </div>
+    {% endif %} <!--End of if statement-->
+</div>
+
+</body>
+</html>
